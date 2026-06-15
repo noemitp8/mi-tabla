@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabla 3·1·3·1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink: #1a1209;
+  --paper: #f5f0e8;
+  --paper2: #ede7d9;
+  --paper3: #e4dccb;
+  --warm: #c8773a;
+  --warm2: #e09a62;
+  --warm-pale: rgba(200,119,58,0.1);
+  --green: #4a7a5a;
+  --green-pale: rgba(74,122,90,0.12);
+  --rose: #9b5068;
+  --rose-pale: rgba(155,80,104,0.1);
+  --blue: #3d6080;
+  --blue-pale: rgba(61,96,128,0.1);
+  --muted: #7a6e60;
+  --rule: rgba(26,18,9,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.masthead {
+  border-bottom: 2px solid var(--ink);
+  padding: 0 40px;
+}
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.masthead-meta {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.masthead-title {
+  text-align: center;
+  padding: 28px 0 22px;
+}
+.masthead-title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 80px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.masthead-title h1 span {
+  font-style: italic;
+  color: var(--warm);
+}
+.masthead-sub {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+  font-weight: 500;
+}
+.masthead-pills {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 20px;
+}
+.mpill {
+  flex: 1;
+  text-align: center;
+  padding: 10px 8px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  border-right: 1px solid var(--rule);
+}
+.mpill:last-child { border-right: none; }
+.mpill strong { display: block; font-size: 16px; font-family: 'Playfair Display', serif; color: var(--ink); letter-spacing: 0; font-weight: 700; margin-bottom: 2px; }
+
+/* ── LAYOUT ── */
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+
+/* ── SECTION RULE ── */
+.section-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 52px 0 28px;
+}
+.section-rule::before, .section-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ink);
+}
+.section-rule span {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ── ROTATION MAP ── */
+.rotation-map {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border: 1px solid var(--ink);
+}
+.rot-cell {
+  padding: 14px 10px;
+  border-right: 1px solid var(--rule);
+  text-align: center;
+}
+.rot-cell:last-child { border-right: none; }
+.rot-cell .rc-label { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.rot-cell .rc-day { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--warm); line-height: 1; }
+.rot-cell .rc-name { font-size: 10px; color: var(--ink); margin-top: 4px; font-weight: 500; line-height: 1.3; }
+.rot-cell.rest-cell { background: var(--paper2); }
+.rot-cell.rest-cell .rc-day { color: var(--muted); font-size: 16px; margin-top: 3px; }
+.rot-cell.cardio-cell .rc-day { color: var(--green); }
+.rot-cell.repeat-cell { background: var(--warm-pale); }
+.rot-cell.repeat-cell .rc-day { color: var(--warm); opacity: 0.5; }
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--ink);
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 1;
+}
+.tab-btn {
+  flex: 1;
+  padding: 11px 6px;
+  background: var(--paper2);
+  border: none;
+  border-right: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+  line-height: 1.3;
+}
+.tab-btn:last-child { border-right: none; }
+.tab-btn:hover { background: var(--paper3); color: var(--ink); }
+.tab-btn.active {
+  background: var(--paper);
+  color: var(--warm);
+  font-weight: 600;
+  border-bottom: 1px solid var(--paper);
+}
+.tab-btn.cardio-active.active { color: var(--green); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ── DAY PANEL ── */
+.day-panel {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.day-panel-header {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--ink);
+}
+.day-panel-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--warm);
+  opacity: 0.18;
+  line-height: 1;
+  padding: 16px 20px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  min-width: 80px;
+  justify-content: center;
+}
+.day-panel-info {
+  padding: 16px 20px;
+  flex: 1;
+}
+.day-panel-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+.day-panel-info h2 em { font-style: italic; color: var(--warm); }
+.day-panel-info p { font-size: 12px; color: var(--muted); }
+.day-panel-stats {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--rule);
+  min-width: 80px;
+}
+.stat-cell {
+  flex: 1;
+  text-align: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.stat-cell:last-child { border-bottom: none; }
+.stat-cell .sv { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); display: block; line-height: 1; }
+.stat-cell .sl { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* ── FOCUS STRIP ── */
+.focus-strip {
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+.fs-label { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-right: 4px; }
+.ftag {
+  padding: 2px 9px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+.ft-g { color: var(--warm); background: var(--warm-pale); }
+.ft-l { color: #7a6520; background: rgba(122,101,32,0.1); }
+.ft-b { color: var(--green); background: var(--green-pale); }
+.ft-c { color: var(--rose); background: var(--rose-pale); }
+.ft-s { color: var(--blue); background: var(--blue-pale); }
+.ft-core { color: var(--muted); background: rgba(122,110,96,0.1); border-color: var(--muted); }
+
+/* ── EXERCISE TABLE ── */
+.ex-table { width: 100%; border-collapse: collapse; }
+.ex-table thead tr { background: var(--paper3); }
+.ex-table th {
+  padding: 9px 16px;
+  text-align: left;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+  border-right: 1px solid var(--rule);
+}
+.ex-table th:last-child { border-right: none; }
+.ex-table td {
+  padding: 13px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+}
+.ex-table td:last-child { border-right: none; }
+.ex-table tr:last-child td { border-bottom: none; }
+.ex-table tr:hover td { background: var(--warm-pale); }
+.ex-name { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+.ex-tip { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.ex-sets { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--warm); white-space: nowrap; }
+.ex-reps { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ex-rest { font-size: 13px; color: var(--ink); font-weight: 500; white-space: nowrap; }
+.compound-row td { background: rgba(200,119,58,0.04); }
+.compound-row:hover td { background: var(--warm-pale) !important; }
+.compound-badge {
+  display: inline-block;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--warm);
+  border: 1px solid var(--warm);
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-left: 7px;
+  vertical-align: middle;
+  font-family: 'Inter', sans-serif;
+}
+.core-row td { background: rgba(122,110,96,0.04); }
+.stretch-row td { background: rgba(74,122,90,0.04); }
+
+/* ── PERIOD BOX ── */
+.period-box {
+  border-top: 1px solid var(--rule);
+  background: var(--rose-pale);
+}
+.period-toggle {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+}
+.period-toggle .pt-icon { font-size: 14px; }
+.period-toggle .pt-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--rose);
+  flex: 1;
+}
+.period-toggle .pt-arrow {
+  font-size: 11px;
+  color: var(--rose);
+  transition: transform 0.2s;
+}
+.period-toggle.open .pt-arrow { transform: rotate(180deg); }
+.period-content {
+  display: none;
+  padding: 0 20px 16px;
+}
+.period-content.open { display: block; }
+.period-content ul { list-style: none; }
+.period-content li {
+  font-size: 13px;
+  color: var(--ink);
+  padding: 4px 0 4px 14px;
+  position: relative;
+  border-bottom: 1px solid rgba(155,80,104,0.1);
+  line-height: 1.5;
+}
+.period-content li:last-child { border-bottom: none; }
+.period-content li::before { content: '↓'; position: absolute; left: 0; color: var(--rose); font-size: 10px; top: 6px; }
+
+/* ── STRETCH BOX ── */
+.stretch-box {
+  border-top: 1px solid var(--rule);
+  background: var(--green-pale);
+  padding: 14px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.stretch-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.stretch-content h4 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--green); margin-bottom: 5px; }
+.stretch-content p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── CARDIO DAY ── */
+.cardio-option {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.cardio-option:last-child { border-bottom: none; }
+.cardio-option h4 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.cardio-option p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+.co-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--green-pale);
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 2px;
+  margin-bottom: 7px;
+}
+
+/* ── PERIOD GUIDE ── */
+.period-guide {
+  border: 1px solid var(--ink);
+}
+.period-guide-header {
+  background: var(--rose-pale);
+  border-bottom: 1px solid var(--ink);
+  padding: 18px 24px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.period-guide-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--rose);
+}
+.period-guide-header p { font-size: 12px; color: var(--muted); }
+.pg-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.pg-cell {
+  padding: 20px 24px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.pg-cell:nth-child(2n) { border-right: none; }
+.pg-cell:nth-last-child(-n+2) { border-bottom: none; }
+.pg-phase { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: var(--rose); margin-bottom: 3px; }
+.pg-days { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+.pg-cell ul { list-style: none; }
+.pg-cell li { font-size: 13px; color: var(--ink); padding: 3px 0 3px 14px; position: relative; line-height: 1.5; border-bottom: 1px solid rgba(155,80,104,0.08); }
+.pg-cell li:last-child { border-bottom: none; }
+.pg-cell li::before { content: '·'; position: absolute; left: 0; color: var(--rose); font-size: 16px; line-height: 1; top: 4px; }
+
+/* ── GUIDE GRID ── */
+.guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--ink); }
+.g-card { padding: 22px 24px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.g-card:nth-child(2n) { border-right: none; }
+.g-card:nth-last-child(-n+2) { border-bottom: none; }
+.g-card h4 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400; color: var(--ink); margin-bottom: 12px; }
+.g-card h4 em { font-style: italic; color: var(--warm); }
+.g-card ul { list-style: none; }
+.g-card li { font-size: 13px; color: var(--ink); padding: 5px 0 5px 16px; position: relative; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+.g-card li:last-child { border-bottom: none; }
+.g-card li::before { content: '—'; position: absolute; left: 0; color: var(--warm); font-size: 10px; top: 7px; }
+
+/* ── PROG TABLE ── */
+.prog-wrap { border: 1px solid var(--ink); overflow: auto; }
+.prog-table { width: 100%; border-collapse: collapse; }
+.prog-table th { padding: 10px 16px; text-align: left; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--paper3); border-bottom: 1px solid var(--ink); border-right: 1px solid var(--rule); }
+.prog-table th:last-child { border-right: none; }
+.prog-table td { padding: 11px 16px; font-size: 13px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); color: var(--ink); }
+.prog-table td:last-child { border-right: none; }
+.prog-table tr:last-child td { border-bottom: none; }
+.prog-week { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--warm); }
+.prog-table tr:hover td { background: var(--warm-pale); }
+.descarga-row td { background: var(--green-pale); }
+.descarga-row:hover td { background: rgba(74,122,90,0.2) !important; }
+
+@media (max-width: 640px) {
+  .masthead, main { padding-left: 20px; padding-right: 20px; }
+  .masthead-pills { flex-wrap: wrap; }
+  .mpill { min-width: 33%; }
+  .rotation-map { grid-template-columns: repeat(4, 1fr); }
+  .tabs { flex-wrap: wrap; }
+  .tab-btn { min-width: 33%; font-size: 10px; }
+  .pg-grid, .guide-grid { grid-template-columns: 1fr; }
+  .pg-cell { border-right: none; }
+  .g-card { border-right: none; }
+  .ex-table th:nth-child(4), .ex-table td:nth-child(4) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-top">
+    <span class="masthead-meta">Programa personalizado</span>
+    <span class="masthead-meta">Rotación 3 · 1 · 3 · 1</span>
+    <span class="masthead-meta">Glúteo & Hipertrofia</span>
+  </div>
+  <div class="masthead-title">
+    <h1>Tu tabla <span>definitiva</span></h1>
+    <p class="masthead-sub">5 días de musculación · 1 día de cardio · rotación libre</p>
+  </div>
+  <div class="masthead-pills">
+    <div class="mpill"><strong>3·1·3·1</strong>patrón de rotación</div>
+    <div class="mpill"><strong>6</strong>días por ciclo</div>
+    <div class="mpill"><strong>14–15</strong>series por sesión</div>
+    <div class="mpill"><strong>45–60'</strong>por sesión</div>
+    <div class="mpill"><strong>3×</strong>glúteo por ciclo</div>
+    <div class="mpill"><strong>3×</strong>core por ciclo</div>
+  </div>
+</div>
+
+<main>
+
+<!-- ROTATION -->
+<div class="section-rule"><span>Cómo funciona la rotación</span></div>
+
+<div class="rotation-map">
+  <div class="rot-cell">
+    <div class="rc-label">Día 1</div>
+    <div class="rc-day">1</div>
+    <div class="rc-name">Glúteo &amp; Post.</div>
+  </div>
+  <div class="rot-cell">
+    <div class="rc-label">Día 2</div>
+    <div class="rc-day">2</div>
+    <div class="rc-name">Empuje + Core</div>
+  </div>
+  <div class="rot-cell">
+    <div class="rc-label">Día 3</div>
+    <div class="rc-day">3</div>
+    <div class="rc-name">Cuáds &amp; Glúteo</div>
+  </div>
+  <div class="rot-cell rest-cell">
+    <div class="rc-label">Descanso</div>
+    <div class="rc-day">—</div>
+    <div class="rc-name">Recuperación</div>
+  </div>
+  <div class="rot-cell">
+    <div class="rc-label">Día 4</div>
+    <div class="rc-day">4</div>
+    <div class="rc-name">Tirón + Core</div>
+  </div>
+  <div class="rot-cell">
+    <div class="rc-label">Día 5</div>
+    <div class="rc-day">5</div>
+    <div class="rc-name">Isquios &amp; Aduct.</div>
+  </div>
+  <div class="rot-cell cardio-cell">
+    <div class="rc-label">Día 6</div>
+    <div class="rc-day">6</div>
+    <div class="rc-name">Cardio + Core</div>
+  </div>
+  <div class="rot-cell rest-cell repeat-cell">
+    <div class="rc-label">Descanso</div>
+    <div class="rc-day">↺</div>
+    <div class="rc-name">Vuelta al día 1</div>
+  </div>
+</div>
+
+<!-- SESSIONS -->
+<div class="section-rule"><span>Sesiones</span></div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('d1')">Día 1<br>Glúteo I</button>
+  <button class="tab-btn" onclick="showTab('d2')">Día 2<br>Empuje + Core</button>
+  <button class="tab-btn" onclick="showTab('d3')">Día 3<br>Glúteo II & Cuáds</button>
+  <button class="tab-btn" onclick="showTab('d4')">Día 4<br>Tirón + Core</button>
+  <button class="tab-btn" onclick="showTab('d5')">Día 5<br>Isquios & Aduct.</button>
+  <button class="tab-btn cardio-active" onclick="showTab('d6')">Día 6<br>Cardio + Core</button>
+</div>
+
+<!-- ═══ DÍA 1 ═══ -->
+<div id="d1" class="tab-content active">
+  <div class="day-panel">
+    <div class="day-panel-header">
+      <div class="day-panel-num">1</div>
+      <div class="day-panel-info">
+        <h2>Glúteo &amp; Cadena <em>Posterior</em></h2>
+        <p>Hip hinge · Aislamiento glúteo · Abductores · Primera sesión glútea del ciclo</p>
+      </div>
+      <div class="day-panel-stats">
+        <div class="stat-cell"><span class="sv">15</span><span class="sl">series</span></div>
+        <div class="stat-cell"><span class="sv">50'</span><span class="sl">aprox.</span></div>
+      </div>
+    </div>
+    <div class="focus-strip">
+      <span class="fs-label">Foco</span>
+      <span class="ftag ft-g">Glúteo mayor</span>
+      <span class="ftag ft-g">Glúteo medio</span>
+      <span class="ftag ft-l">Isquios</span>
+      <span class="ftag ft-l">Cadena post.</span>
+    </div>
+    <table class="ex-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Ejercicio</th>
+          <th>Músculo</th>
+          <th>Series × Reps</th>
+          <th>Descanso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="compound-row">
+          <td>
+            <div class="ex-name">Hip thrust con barra <span class="compound-badge">Compuesto</span></div>
+            <div class="ex-tip">Escápulas apoyadas en banco, pies a la anchura de caderas. Pelvis neutra en la cima, aprieta el glúteo 1 segundo antes de bajar. Progresa el peso cada semana.</div>
+          </td>
+          <td><span class="ftag ft-g">Glúteo</span></td>
+          <td><div class="ex-sets">4 × 8–10</div><div class="ex-reps">Fallo técnico –1 rep</div></td>
+          <td class="ex-rest">2–2.5 min</td>
+        </tr>
+        <tr class="compound-row">
+          <td>
+            <div class="ex-name">Romanian Deadlift (RDL) <span class="compound-badge">Compuesto</span></div>
+            <div class="ex-tip">Bisagra de cadera profunda, rodillas ligeramente flexionadas. Siente el estiramiento de isquios antes de subir. Espalda neutra en todo momento.</div>
+          </td>
+          <td><span class="ftag ft-l">Isquios</span></td>
+          <td><div class="ex-sets">3 × 10–12</div><div class="ex-reps">Tempo 2-1-2</div></td>
+          <td class="ex-rest">90 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Patada de glúteo en polea baja</div>
+            <div class="ex-tip">Pelvis neutra, sin rotar la cadera. Aprieta el glúteo en extensión completa y aguanta 1 segundo. Trabaja cada pierna por separado.</div>
+          </td>
+          <td><span class="ftag ft-g">Glúteo</span></td>
+          <td><div class="ex-sets">3 × 15 c/l</div><div class="ex-reps">Contracción isométrica</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Abducción en máquina sentada</div>
+            <div class="ex-tip">Inclínate ligeramente hacia delante para activar más el glúteo medio. Cierre lento y controlado en la fase de regreso.</div>
+          </td>
+          <td><span class="ftag ft-g">Glúteo medio</span></td>
+          <td><div class="ex-sets">3 × 15–20</div><div class="ex-reps">Cierre lento</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Hip thrust unilateral en banco</div>
+            <div class="ex-tip">Corrige desequilibrios entre piernas. Peso corporal o mancuerna ligera. Ideal para detectar qué lado trabaja menos.</div>
+          </td>
+          <td><span class="ftag ft-g">Glúteo</span></td>
+          <td><div class="ex-sets">2 × 12 c/l</div><div class="ex-reps">Sin carga o leve</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="stretch-box">
+      <div class="stretch-icon">🧘</div>
+      <div class="stretch-content">
+        <h4>Movilidad al finalizar · 8–10 min</h4>
+        <p><strong>Postura de paloma</strong> 45 s por lado (imprescindible tras el hip thrust) · <strong>Estiramiento de psoas</strong> en lunge estático 40 s por lado · <strong>Puente de cadera lento</strong> × 10 reps sin peso para desactivar.</p>
+      </div>
+    </div>
+    <div class="period-box">
+      <button class="period-toggle" onclick="togglePeriod(this)">
+        <span class="pt-icon">🌙</span>
+        <span class="pt-label">Adaptación para época de período</span>
+        <span class="pt-arrow">▼</span>
+      </button>
+      <div class="period-content">
+        <ul>
+          <li>Reduce el hip thrust a 3 series y baja el peso un 20–25%</li>
+          <li>Elimina el RDL si hay molestias lumbares, sustitúyelo por curl femoral tumbado</li>
+          <li>La patada y abducción en máquina son seguras: mantén volumen</li>
+          <li>Descansa 2–2.5 min entre todas las series, sin presión por el tiempo</li>
+          <li>Alarga el estiramiento final a 15 min: la postura de paloma alivia calambres</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DÍA 2 ═══ -->
+<div id="d2" class="tab-content">
+  <div class="day-panel">
+    <div class="day-panel-header">
+      <div class="day-panel-num">2</div>
+      <div class="day-panel-info">
+        <h2>Empuje · Pecho, Hombros <em>&amp; Core</em></h2>
+        <p>Press · Deltoides · Tríceps · Core antiextensión y antirotación</p>
+      </div>
+      <div class="day-panel-stats">
+        <div class="stat-cell"><span class="sv">14</span><span class="sl">series</span></div>
+        <div class="stat-cell"><span class="sv">55'</span><span class="sl">aprox.</span></div>
+      </div>
+    </div>
+    <div class="focus-strip">
+      <span class="fs-label">Foco</span>
+      <span class="ftag ft-c">Pecho</span>
+      <span class="ftag ft-s">Hombros</span>
+      <span class="ftag ft-c">Tríceps</span>
+      <span class="ftag ft-core">Core</span>
+    </div>
+    <table class="ex-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Ejercicio</th>
+          <th>Músculo</th>
+          <th>Series × Reps</th>
+          <th>Descanso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="compound-row">
+          <td>
+            <div class="ex-name">Press de banca con mancuernas <span class="compound-badge">Compuesto</span></div>
+            <div class="ex-tip">Escápulas retraídas y bajas durante todo el movimiento. Mayor rango que con barra. Baja hasta sentir el estiramiento del pecho, no más allá.</div>
+          </td>
+          <td><span class="ftag ft-c">Pecho</span></td>
+          <td><div class="ex-sets">4 × 8–10</div><div class="ex-reps">Fallo técnico –1 rep</div></td>
+          <td class="ex-rest">2 min</td>
+        </tr>
+        <tr class="compound-row">
+          <td>
+            <div class="ex-name">Press militar con mancuernas sentada <span class="compound-badge">Compuesto</span></div>
+            <div class="ex-tip">Espalda apoyada a 90°. Core activo en todo momento. No arquees la lumbar al subir. Define el hombro y tonifica el tren superior.</div>
+          </td>
+          <td><span class="ftag ft-s">Hombro</span></td>
+          <td><div class="ex-sets">3 × 10–12</div><div class="ex-reps">Espalda apoyada</div></td>
+          <td class="ex-rest">90 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Elevaciones laterales con mancuernas</div>
+            <div class="ex-tip">Codos ligeramente flexionados. Sube hasta la altura del hombro, no más. Peso ligero: la técnica es lo que define el deltoides lateral.</div>
+          </td>
+          <td><span class="ftag ft-s">Deltoides</span></td>
+          <td><div class="ex-sets">3 × 15–18</div><div class="ex-reps">Peso ligero, técnica</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+        <tr class="core-row">
+          <td>
+            <div class="ex-name">Dead bug</div>
+            <div class="ex-tip">Lumbar siempre pegada al suelo. Extiende brazo y pierna contrarios simultáneamente. Espira en el movimiento. El ejercicio de core más completo y seguro.</div>
+          </td>
+          <td><span class="ftag ft-core">Core</span></td>
+          <td><div class="ex-sets">3 × 10 rep</div><div class="ex-reps">Lento y controlado</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Fondos en banco (tríceps dips)</div>
+            <div class="ex-tip">Codos cerca del cuerpo. Baja hasta 90° máximo. Si molesta el hombro, reduce el rango o sustitúyelo por extensión de tríceps en polea.</div>
+          </td>
+          <td><span class="ftag ft-c">Tríceps</span></td>
+          <td><div class="ex-sets">1 × 15</div><div class="ex-reps">Peso corporal</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="stretch-box">
+      <div class="stretch-icon">🧘</div>
+      <div class="stretch-content">
+        <h4>Movilidad al finalizar · 6–8 min</h4>
+        <p><strong>Apertura torácica con foam roller</strong> 5 min (columna torácica sobre el roller, brazos abiertos) · <strong>Estiramiento de pecho en marco de puerta</strong> 30 s · <strong>Rotaciones de hombro</strong> × 10 lentas.</p>
+      </div>
+    </div>
+    <div class="period-box">
+      <button class="period-toggle" onclick="togglePeriod(this)">
+        <span class="pt-icon">🌙</span>
+        <span class="pt-label">Adaptación para época de período</span>
+        <span class="pt-arrow">▼</span>
+      </button>
+      <div class="period-content">
+        <ul>
+          <li>Esta sesión suele tolerarse bien durante el período: no requiere grandes cambios</li>
+          <li>Reduce el press de banca a 3 series si hay retención o molestias en el pecho</li>
+          <li>El dead bug es especialmente bueno durante el período: activa el transverso sin impacto</li>
+          <li>Si hay fatiga alta, elimina los fondos en banco: son el ejercicio más prescindible</li>
+          <li>Prioriza el estiramiento torácico final: alivia tensión en la zona pectoral</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DÍA 3 ═══ -->
+<div id="d3" class="tab-content">
+  <div class="day-panel">
+    <div class="day-panel-header">
+      <div class="day-panel-num">3</div>
+      <div class="day-panel-info">
+        <h2>Cuádriceps &amp; Glúteo <em>II</em></h2>
+        <p>Dominancia de rodilla · Sentadilla · Prensa · Búlgara · Segunda sesión glútea del ciclo</p>
+      </div>
+      <div class="day-panel-stats">
+        <div class="stat-cell"><span class="sv">15</span><span class="sl">series</span></div>
+        <div class="stat-cell"><span class="sv">55'</span><span class="sl">aprox.</span></div>
+      </div>
+    </div>
+    <div class="focus-strip">
+      <span class="fs-label">Foco</span>
+      <span class="ftag ft-g">Glúteo mayor</span>
+      <span class="ftag ft-l">Cuádriceps</span>
+      <span class="ftag ft-g">Glúteo (rodilla)</span>
+    </div>
+    <table class="ex-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Ejercicio</th>
+          <th>Músculo</th>
+          <th>Series × Reps</th>
+          <th>Descanso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="compound-row">
+          <td>
+            <div class="ex-name">Sentadilla con barra <span class="compound-badge">Compuesto</span></div>
+            <div class="ex-tip">Profundidad paralela mínima o por debajo. Rodillas sobre los pies, espalda neutra. El ejercicio más importante para ganar masa en tren inferior. Progresa el peso cada semana.</div>
+          </td>
+          <td><span class="ftag ft-l">Cuáds & Glúteo</span></td>
+          <td><div class="ex-sets">4 × 6–8</div><div class="ex-reps">Fallo técnico –1 rep</div></td>
+          <td class="ex-rest">2–3 min</td>
+        </tr>
+        <tr class="compound-row">
+          <td>
+            <div class="ex-name">Zancada búlgara con mancuernas <span class="compound-badge">Compuesto</span></div>
+            <div class="ex-tip">Pie trasero en banco. Inclínate ligeramente hacia delante para maximizar el glúteo. El más difícil de los compuestos: ve con peso moderado y prioriza la profundidad.</div>
+          </td>
+          <td><span class="ftag ft-g">Glúteo</span></td>
+          <td><div class="ex-sets">3 × 10 c/l</div><div class="ex-reps">Profundidad completa</div></td>
+          <td class="ex-rest">90 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Prensa de piernas (pie alto y separado)</div>
+            <div class="ex-tip">Posición alta del pie activa más el glúteo que el cuádriceps. No bloquees las rodillas en la cima. Complemento perfecto a la sentadilla.</div>
+          </td>
+          <td><span class="ftag ft-g">Glúteo</span></td>
+          <td><div class="ex-sets">3 × 12–15</div><div class="ex-reps">Pie alto en plataforma</div></td>
+          <td class="ex-rest">90 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Extensión de rodilla en máquina</div>
+            <div class="ex-tip">Aislamiento de cuádriceps. Pausa 1 segundo arriba apretando el cuádriceps. Complementa la sentadilla trabajando el músculo en acortamiento.</div>
+          </td>
+          <td><span class="ftag ft-l">Cuádriceps</span></td>
+          <td><div class="ex-sets">3 × 15</div><div class="ex-reps">Pausa isométrica arriba</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Hyperextension a 45° con foco en glúteo</div>
+            <div class="ex-tip">Flexiona el tronco en la fase inferior y extiende la cadera, no la lumbar. Añade peso en el pecho cuando la técnica sea perfecta.</div>
+          </td>
+          <td><span class="ftag ft-g">Glúteo</span></td>
+          <td><div class="ex-sets">2 × 12–15</div><div class="ex-reps">Extensión de cadera</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="stretch-box">
+      <div class="stretch-icon">🧘</div>
+      <div class="stretch-content">
+        <h4>Movilidad al finalizar · 8–10 min</h4>
+        <p><strong>Estiramiento de cuádriceps</strong> de pie o tumbada 40 s por lado · <strong>Hip flexor en lunge estático</strong> 40 s por lado · <strong>Postura de paloma</strong> 45 s por lado · Corrección de anteversión pélvica si la hay.</p>
+      </div>
+    </div>
+    <div class="period-box">
+      <button class="period-toggle" onclick="togglePeriod(this)">
+        <span class="pt-icon">🌙</span>
+        <span class="pt-label">Adaptación para época de período</span>
+        <span class="pt-arrow">▼</span>
+      </button>
+      <div class="period-content">
+        <ul>
+          <li>Reduce la sentadilla a 3 series y baja el peso un 20–30%</li>
+          <li>Sustituye la búlgara por zancada estática si hay inestabilidad o molestias en la cadera</li>
+          <li>La prensa y la extensión de rodilla son seguras: mantén el volumen</li>
+          <li>Descansa 3 min entre series de sentadilla: no comprimas los tiempos</li>
+          <li>Alarga el estiramiento de psoas e hip flexor: la retención pélvica aumenta la tensión en esa zona</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DÍA 4 ═══ -->
+<div id="d4" class="tab-content">
+  <div class="day-panel">
+    <div class="day-panel-header">
+      <div class="day-panel-num">4</div>
+      <div class="day-panel-info">
+        <h2>Tirón · Espalda, Bíceps <em>&amp; Core</em></h2>
+        <p>Jalón · Remo · Face pull · Bíceps · Core antirotación</p>
+      </div>
+      <div class="day-panel-stats">
+        <div class="stat-cell"><span class="sv">15</span><span class="sl">series</span></div>
+        <div class="stat-cell"><span class="sv">55'</span><span class="sl">aprox.</span></div>
+      </div>
+    </div>
+    <div class="focus-strip">
+      <span class="fs-label">Foco</span>
+      <span class="ftag ft-b">Dorsal</span>
+      <span class="ftag ft-b">Romboides</span>
+      <span class="ftag ft-b">Bíceps</span>
+      <span class="ftag ft-core">Core</span>
+    </div>
+    <table class="ex-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Ejercicio</th>
+          <th>Músculo</th>
+          <th>Series × Reps</th>
+          <th>Descanso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="compound-row">
+          <td>
+            <div class="ex-name">Jalón al pecho / Dominada asistida <span class="compound-badge">Compuesto</span></div>
+            <div class="ex-tip">Agarre supino o neutro. Tira con los codos hacia las caderas, no con las manos. Objetivo a largo plazo: dominadas sin asistencia. Progresa reduciendo la asistencia.</div>
+          </td>
+          <td><span class="ftag ft-b">Dorsal</span></td>
+          <td><div class="ex-sets">4 × 8–10</div><div class="ex-reps">Fallo técnico –1 rep</div></td>
+          <td class="ex-rest">2 min</td>
+        </tr>
+        <tr class="compound-row">
+          <td>
+            <div class="ex-name">Remo con barra inclinado <span class="compound-badge">Compuesto</span></div>
+            <div class="ex-tip">Espalda paralela al suelo o ligeramente inclinada. Codos pegados al cuerpo para romboides y trapecio medio. Estira la espalda en la posición inicial.</div>
+          </td>
+          <td><span class="ftag ft-b">Espalda media</span></td>
+          <td><div class="ex-sets">3 × 10–12</div><div class="ex-reps">Codos pegados</div></td>
+          <td class="ex-rest">90 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Face pull en polea alta</div>
+            <div class="ex-tip">Codos a la altura de los hombros o por encima. Fundamental para la salud del manguito rotador y el equilibrio postural del tren superior.</div>
+          </td>
+          <td><span class="ftag ft-s">Manguito</span></td>
+          <td><div class="ex-sets">3 × 15–20</div><div class="ex-reps">Codos altos</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+        <tr class="core-row">
+          <td>
+            <div class="ex-name">Pallof press en polea</div>
+            <div class="ex-tip">Core antirotación: el cuerpo trabaja para no girar hacia la polea. Brazos extendidos, aguanta 2 segundos. Imprescindible para la estabilidad de cintura y columna.</div>
+          </td>
+          <td><span class="ftag ft-core">Core</span></td>
+          <td><div class="ex-sets">3 × 12 c/l</div><div class="ex-reps">Aguanta 2 s extendido</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Curl de bíceps con barra EZ</div>
+            <div class="ex-tip">Codos fijos en las costillas. Sin balanceo de cadera. Excéntrico lento (3 seg bajando) para mayor hipertrofia. No hace falta mucho peso si la técnica es buena.</div>
+          </td>
+          <td><span class="ftag ft-b">Bíceps</span></td>
+          <td><div class="ex-sets">2 × 10–12</div><div class="ex-reps">Excéntrico 3 seg</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="stretch-box">
+      <div class="stretch-icon">🧘</div>
+      <div class="stretch-content">
+        <h4>Movilidad al finalizar · 6–8 min</h4>
+        <p><strong>Cat-cow</strong> × 10 reps lentas · <strong>Colgada de barra</strong> 30 s (descomprime la columna) · <strong>Estiramiento de dorsal</strong> en polea o en banco 30 s por lado · <strong>Rotaciones cervicales</strong> suaves × 8.</p>
+      </div>
+    </div>
+    <div class="period-box">
+      <button class="period-toggle" onclick="togglePeriod(this)">
+        <span class="pt-icon">🌙</span>
+        <span class="pt-label">Adaptación para época de período</span>
+        <span class="pt-arrow">▼</span>
+      </button>
+      <div class="period-content">
+        <ul>
+          <li>Esta sesión es de las más tolerables durante el período: no implica piernas pesadas</li>
+          <li>El jalón y el remo: mantén volumen pero baja el peso un 15% si hay fatiga</li>
+          <li>El Pallof press es ideal durante el período: activa el core sin impacto ni compresión</li>
+          <li>El face pull nunca se elimina: protege el hombro independientemente del ciclo</li>
+          <li>Alarga el cat-cow y la colgada de barra: alivian tensión lumbar y pélvica</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DÍA 5 ═══ -->
+<div id="d5" class="tab-content">
+  <div class="day-panel">
+    <div class="day-panel-header">
+      <div class="day-panel-num">5</div>
+      <div class="day-panel-info">
+        <h2>Isquios, Aductores <em>&amp; Gemelos</em></h2>
+        <p>Cadena posterior profunda · Curl femoral · Good morning · Aductor · Gemelo</p>
+      </div>
+      <div class="day-panel-stats">
+        <div class="stat-cell"><span class="sv">14</span><span class="sl">series</span></div>
+        <div class="stat-cell"><span class="sv">45'</span><span class="sl">aprox.</span></div>
+      </div>
+    </div>
+    <div class="focus-strip">
+      <span class="fs-label">Foco</span>
+      <span class="ftag ft-l">Isquiotibiales</span>
+      <span class="ftag ft-l">Aductores</span>
+      <span class="ftag ft-l">Gemelos</span>
+      <span class="ftag ft-g">Glúteo (indirecto)</span>
+    </div>
+    <table class="ex-table">
+      <thead>
+        <tr>
+          <th style="width:38%">Ejercicio</th>
+          <th>Músculo</th>
+          <th>Series × Reps</th>
+          <th>Descanso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="compound-row">
+          <td>
+            <div class="ex-name">Curl femoral tumbado en máquina <span class="compound-badge">Principal</span></div>
+            <div class="ex-tip">Tempo 3-1-1: 3 segundos bajando, pausa 1 segundo en la cima, 1 seg subiendo. El más efectivo para isquios. Progresa el peso cuando completes todas las reps con buena técnica.</div>
+          </td>
+          <td><span class="ftag ft-l">Isquios</span></td>
+          <td><div class="ex-sets">4 × 10–12</div><div class="ex-reps">Tempo 3-1-1</div></td>
+          <td class="ex-rest">90 s</td>
+        </tr>
+        <tr class="compound-row">
+          <td>
+            <div class="ex-name">Good morning con barra <span class="compound-badge">Compuesto</span></div>
+            <div class="ex-tip">Peso ligero-moderado. Bisagra de cadera con rodillas casi rectas. Fortalece los erectores espinales y la cadena posterior. Imprescindible para una espalda sana.</div>
+          </td>
+          <td><span class="ftag ft-l">Cadena post.</span></td>
+          <td><div class="ex-sets">3 × 12</div><div class="ex-reps">Peso ligero-moderado</div></td>
+          <td class="ex-rest">90 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Aductor en máquina sentada</div>
+            <div class="ex-tip">Cierre lento y controlado. Esencial para la cara interna del muslo y la estabilidad de rodilla. Inclinación del tronco hacia adelante activa también el glúteo.</div>
+          </td>
+          <td><span class="ftag ft-l">Aductores</span></td>
+          <td><div class="ex-sets">3 × 15–20</div><div class="ex-reps">Cierre lento</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Curl femoral sentado en máquina</div>
+            <div class="ex-tip">Ángulo diferente al tumbado: activa más la parte proximal del isquio. Complementa perfectamente al curl tumbado para una hipertrofia completa del isquiotibial.</div>
+          </td>
+          <td><span class="ftag ft-l">Isquios</span></td>
+          <td><div class="ex-sets">2 × 12–15</div><div class="ex-reps">Complemento del curl</div></td>
+          <td class="ex-rest">60 s</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="ex-name">Elevación de talones en máquina o escalón</div>
+            <div class="ex-tip">Rango completo de movimiento: desde el estiramiento máximo hasta la punta. 2 segundos bajando. Volumen alto para el gemelo.</div>
+          </td>
+          <td><span class="ftag ft-l">Gemelos</span></td>
+          <td><div class="ex-sets">2 × 20</div><div class="ex-reps">Rango completo</div></td>
+          <td class="ex-rest">45 s</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="stretch-box">
+      <div class="stretch-icon">🧘</div>
+      <div class="stretch-content">
+        <h4>Movilidad al finalizar · 8–10 min</h4>
+        <p><strong>Estiramiento de isquios tumbada</strong> 60 s por pierna · <strong>Mariposa (aductores)</strong> 60 s · <strong>Estiramiento de gemelo</strong> en pared 40 s por lado · <strong>Postura de rana</strong> 45 s para apertura de cadera profunda.</p>
+      </div>
+    </div>
+    <div class="period-box">
+      <button class="period-toggle" onclick="togglePeriod(this)">
+        <span class="pt-icon">🌙</span>
+        <span class="pt-label">Adaptación para época de período</span>
+        <span class="pt-arrow">▼</span>
+      </button>
+      <div class="period-content">
+        <ul>
+          <li>Reduce el curl femoral a 3 series y baja el peso un 20%</li>
+          <li>El good morning: elimínalo si hay molestias lumbares. Sustitúyelo por hiperextensión en máquina</li>
+          <li>El aductor es seguro y alivia tensión pélvica: mantén el volumen</li>
+          <li>Alarga el estiramiento de mariposa a 90 segundos: alivia calambres y tensión en la zona baja</li>
+          <li>Si hay mucha fatiga, elimina los gemelos: son los más prescindibles de esta sesión</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DÍA 6 ═══ -->
+<div id="d6" class="tab-content">
+  <div class="day-panel">
+    <div class="day-panel-header" style="background:rgba(74,122,90,0.06)">
+      <div class="day-panel-num" style="color:var(--green);opacity:0.35">6</div>
+      <div class="day-panel-info">
+        <h2 style="color:var(--green)">Cardio · Core <em>&amp; Movilidad Global</em></h2>
+        <p>Sesión de cierre del ciclo · 35–50 min · Recuperación activa y trabajo de core</p>
+      </div>
+      <div class="day-panel-stats">
+        <div class="stat-cell"><span class="sv" style="color:var(--green)">6</span><span class="sl">series core</span></div>
+        <div class="stat-cell"><span class="sv">45'</span><span class="sl">aprox.</span></div>
+      </div>
+    </div>
+
+    <div class="cardio-option">
+      <span class="co-badge">Cardio primero · 20–30 min</span>
+      <h4>Elige el formato según tu energía ese día</h4>
+      <p>Completa el cardio antes del core. Si vas a subir de peso, prioriza el LISS el 70% de las veces para no interferir con la recuperación muscular ni el superávit calórico.</p>
+    </div>
+    <div class="cardio-option">
+      <span class="co-badge">Opción A · Subir peso</span>
+      <h4>LISS — Baja intensidad 30–40 min</h4>
+      <p>Caminata rápida, elíptica o bici estática. Intensidad baja-moderada: puedes mantener una conversación. Quema grasa sin comprometer la recuperación muscular. La mejor opción cuando priorizas ganar masa.</p>
+    </div>
+    <div class="cardio-option">
+      <span class="co-badge">Opción B · Semana buena</span>
+      <h4>HIIT — Alta intensidad 20 min</h4>
+      <p>30 s de esfuerzo máximo / 90 s recuperación × 8–10 rondas. Solo si llevas 2+ días de descanso desde el día 5 y tienes buena energía. No en período ni con fatiga acumulada. Ideal en fase folicular u ovulatoria.</p>
+    </div>
+    <div class="cardio-option">
+      <span class="co-badge">Opción C · Período o fatiga</span>
+      <h4>Yoga / Movilidad — 30 min</h4>
+      <p>Si estás en fase menstrual o el cuerpo pide descanso, sustituye el cardio por una sesión de yoga o movilidad guiada. El core y la movilidad final siguen igual. Siempre es la opción correcta cuando el cuerpo lo pide.</p>
+    </div>
+
+    <div style="border-top:1px solid var(--rule); padding: 16px 20px;">
+      <div class="focus-strip" style="padding:0 0 14px; border-bottom:1px solid var(--rule); margin-bottom:14px;">
+        <span class="fs-label">Core después del cardio</span>
+        <span class="ftag ft-core">Antiextensión</span>
+        <span class="ftag ft-core">Antirotación</span>
+        <span class="ftag ft-core">Oblicuos</span>
+      </div>
+      <table class="ex-table">
+        <thead>
+          <tr>
+            <th style="width:38%">Ejercicio</th>
+            <th>Tipo</th>
+            <th>Series × Tiempo/Reps</th>
+            <th>Descanso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="core-row">
+            <td>
+              <div class="ex-name">Plancha frontal progresiva</div>
+              <div class="ex-tip">Cuerpo rígido de cabeza a talones. Semana 1: 3×30 s. Progresa hasta 3×60 s antes de añadir variantes. El más básico y el más honesto.</div>
+            </td>
+            <td><span class="ftag ft-core">Antiextensión</span></td>
+            <td><div class="ex-sets">3 × 30–60 s</div></td>
+            <td class="ex-rest">45 s</td>
+          </tr>
+          <tr class="core-row">
+            <td>
+              <div class="ex-name">Plancha lateral</div>
+              <div class="ex-tip">Cadera alta, cuerpo recto. Progresa de rodillas a pies completos. Trabaja los oblicuos, que definen la cintura y estabilizan la columna.</div>
+            </td>
+            <td><span class="ftag ft-core">Oblicuos</span></td>
+            <td><div class="ex-sets">3 × 30–45 s c/l</div></td>
+            <td class="ex-rest">45 s</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="stretch-box">
+      <div class="stretch-icon">🧘</div>
+      <div class="stretch-content">
+        <h4>Movilidad global al finalizar · 12–15 min — La más completa del ciclo</h4>
+        <p><strong>World's greatest stretch</strong> × 5 reps por lado · <strong>Paloma</strong> 60 s por lado · <strong>Mariposa</strong> 60 s · <strong>Estiramiento de isquios tumbada</strong> 45 s por pierna · <strong>Respiración diafragmática</strong> en savasana 3 min. Esta sesión cierra el ciclo: deja que el cuerpo se recupere de verdad.</p>
+      </div>
+    </div>
+    <div class="period-box">
+      <button class="period-toggle" onclick="togglePeriod(this)">
+        <span class="pt-icon">🌙</span>
+        <span class="pt-label">Adaptación para época de período</span>
+        <span class="pt-arrow">▼</span>
+      </button>
+      <div class="period-content">
+        <ul>
+          <li>Sustituye el cardio por yoga o movilidad completa (Opción C siempre)</li>
+          <li>Mantén las planchas: son suaves y no generan impacto</li>
+          <li>Alarga la movilidad final a 20 min: es el mejor momento del ciclo para estirar</li>
+          <li>La respiración diafragmática final es especialmente útil: reduce la tensión abdominal y los calambres</li>
+          <li>Este día debería ser casi un día de spa activo durante el período</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PERIOD GUIDE -->
+<div class="section-rule"><span>Guía del ciclo menstrual</span></div>
+<div class="period-guide">
+  <div class="period-guide-header">
+    <div style="font-size:28px">🌙</div>
+    <div>
+      <h3>Entrena con tu ciclo, no contra él</h3>
+      <p>Ajusta intensidad y volumen según la fase — la constancia gana a la intensidad</p>
+    </div>
+  </div>
+  <div class="pg-grid">
+    <div class="pg-cell">
+      <div class="pg-phase">Fase menstrual</div>
+      <div class="pg-days">Días 1–5 aprox.</div>
+      <ul>
+        <li>Reduce a 3 series en compuestos pesados</li>
+        <li>Baja el peso un 20–25%, mantén las series</li>
+        <li>Prioriza días 2, 4 y 6: son los más tolerables</li>
+        <li>Día 6: siempre Opción C (yoga/movilidad)</li>
+        <li>Descansos más largos entre series</li>
+        <li>Alarga los estiramientos finales a 15 min</li>
+      </ul>
+    </div>
+    <div class="pg-cell">
+      <div class="pg-phase">Fase folicular</div>
+      <div class="pg-days">Días 6–13 aprox.</div>
+      <ul>
+        <li>Energía en alza: recupera el volumen completo</li>
+        <li>Sube el peso progresivamente en todos los compuestos</li>
+        <li>Días ideales para intentar nuevos pesos máximos</li>
+        <li>El mejor momento para el HIIT en el día 6</li>
+        <li>Mayor tolerancia al volumen e intensidad</li>
+        <li>Aprovecha para probar variaciones nuevas</li>
+      </ul>
+    </div>
+    <div class="pg-cell">
+      <div class="pg-phase">Fase ovulatoria</div>
+      <div class="pg-days">Días 14–16 aprox.</div>
+      <ul>
+        <li>Pico de fuerza, energía y motivación</li>
+        <li>Mayor laxitud articular: técnica impecable</li>
+        <li>El mejor momento del ciclo para marcar PRs</li>
+        <li>Cuidado con la búlgara y el RDL: mayor riesgo de lesión</li>
+        <li>HIIT en el día 6 si lo hay</li>
+        <li>Máximo volumen e intensidad de la rotación</li>
+      </ul>
+    </div>
+    <div class="pg-cell">
+      <div class="pg-phase">Fase lútea</div>
+      <div class="pg-days">Días 17–28 aprox.</div>
+      <ul>
+        <li>Mantén los pesos pero no fuerces nuevos máximos</li>
+        <li>Mayor fatiga percibida: descansa más entre series</li>
+        <li>Semana 4: baja a 4 días si el cuerpo lo pide</li>
+        <li>Mayor apetito: momento ideal para el superávit calórico</li>
+        <li>Prioriza LISS en el día 6, no HIIT</li>
+        <li>Los estiramientos al final se vuelven más importantes</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- GUIDE -->
+<div class="section-rule"><span>Guía de corrección de fallos</span></div>
+<div class="guide-grid">
+  <div class="g-card">
+    <h4>Progresión de <em>carga</em></h4>
+    <ul>
+      <li>Si completas el rango superior de reps con buena técnica: sube el peso la siguiente semana</li>
+      <li>Sube 2.5 kg en barra, 1–2 kg en mancuerna</li>
+      <li>Si no llegas al rango inferior: mantén o baja un 5%</li>
+      <li>Lleva un diario de pesos: sin registro no hay progresión real</li>
+      <li>Cada 5 semanas: semana de descarga al –40% volumen</li>
+    </ul>
+  </div>
+  <div class="g-card">
+    <h4>Nutrición para <em>ganar masa</em></h4>
+    <ul>
+      <li>Superávit moderado: +200–300 kcal sobre tu mantenimiento</li>
+      <li>Proteína: 1.8–2 g por kg de peso corporal al día</li>
+      <li>Come más los días 1, 3 y 5 (días de pierna): son los más demandantes</li>
+      <li>Hidratos antes y después de entrenar: glucógeno muscular</li>
+      <li>Si en 3 semanas no subes peso, añade 150–200 kcal más</li>
+    </ul>
+  </div>
+  <div class="g-card">
+    <h4>Errores técnicos <em>más comunes</em></h4>
+    <ul>
+      <li>Hip thrust: no extender la lumbar en la cima → pelvis neutra siempre</li>
+      <li>Sentadilla: valgo de rodilla → refuerza abductores (días 1 y 5)</li>
+      <li>Búlgara: tronco muy vertical → inclínate 10–15° hacia delante</li>
+      <li>Face pull: codos bajos → súbelos a la altura del hombro o por encima</li>
+      <li>RDL: espalda redondeada → activa el core antes de bajar</li>
+    </ul>
+  </div>
+  <div class="g-card">
+    <h4>Si <em>fallas</em> días</h4>
+    <ul>
+      <li>Continúa desde el día donde lo dejaste, no reinicies la rotación</li>
+      <li>Si fallas más de 5 días seguidos: regresa con semana de descarga</li>
+      <li>Prioriza los días 1 y 3 si tienes semana escasa: son los de glúteo</li>
+      <li>Nunca acumules más de 3 días de entrenamiento seguidos sin descanso</li>
+      <li>Una mala semana no deshace meses de trabajo: simplemente vuelve</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PROGRESSION -->
+<div class="section-rule"><span>Plan de progresión — 12 semanas</span></div>
+<div class="prog-wrap">
+  <table class="prog-table">
+    <thead>
+      <tr><th>Semanas</th><th>Fase</th><th>Enfoque</th><th>Series/día</th><th>Reps objetivo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="prog-week">1–2</td><td>Adaptación</td><td>Aprende cada ejercicio, sin llegar al fallo, descubre tus pesos de trabajo</td><td>14</td><td>12–15</td></tr>
+      <tr><td class="prog-week">3–4</td><td>Hipertrofia base</td><td>Cargas progresivas, acércate al fallo técnico (–1 rep), técnica sólida</td><td>15</td><td>10–12</td></tr>
+      <tr><td class="prog-week">5</td><td>Descarga</td><td>–40% volumen, mismos ejercicios, permite la supercompensación muscular</td><td>8–9</td><td>12–15 ligero</td></tr>
+      <tr><td class="prog-week">6–8</td><td>Hipertrofia avanzada</td><td>Pesos altos en compuestos, reps bajas, máxima tensión mecánica</td><td>15</td><td>6–10</td></tr>
+      <tr><td class="prog-week">9</td><td>Descarga</td><td>Recuperación antes del bloque final, consolida las ganancias</td><td>8–9</td><td>12–15 ligero</td></tr>
+      <tr><td class="prog-week">10–12</td><td>Consolidación</td><td>Mantén ganancias, testa nuevos máximos, prepara el bloque 2</td><td>15</td><td>8–12</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</main>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const ids = ['d1','d2','d3','d4','d5','d6'];
+  document.querySelectorAll('.tab-btn')[ids.indexOf(id)].classList.add('active');
+}
+function togglePeriod(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+</script>
+</body>
+</html>
